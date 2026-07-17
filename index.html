@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="description" content="A calm, visual breathing guide for continuous slow breathing and box breathing." />
+  <title>Downshift — Guided Breathing</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Downshift home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Downshift</span>
+      </a>
+      <div class="top-actions">
+        <button id="installBtn" class="icon-btn hidden" type="button" aria-label="Install app" title="Install app">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 18v2h14v-2"/></svg>
+        </button>
+        <button id="historyBtn" class="icon-btn" type="button" aria-label="Open session history" title="Session history">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 4 2-1-2-4-2 .6a8 8 0 0 0-2-1.2L15.5 4h-7L8 6.4a8 8 0 0 0-2 1.2L4 7l-2 4 2 1a8 8 0 0 0 0 2l-2 1 2 4 2-.6a8 8 0 0 0 2 1.2l.5 2.4h7l.5-2.4a8 8 0 0 0 2-1.2l2 .6 2-4-2-1a8 8 0 0 0 0-2Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section id="setupView" class="view active" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Guided breathing</p>
+          <h1 id="heroTitle">Slow down your breathing.<br /><span>Let your body follow.</span></h1>
+          <p class="subtitle">Choose a smooth 5:5 cycle for pulse regulation or box breathing for calm, steady focus.</p>
+        </div>
+
+        <div class="mode-grid" role="radiogroup" aria-label="Breathing mode">
+          <button class="mode-card selected" type="button" data-mode="pulse" role="radio" aria-checked="true">
+            <div class="mode-card-top">
+              <span class="mode-icon pulse-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M4 25h9l4-9 7 19 6-13 4 3h10"/></svg>
+              </span>
+              <span class="mode-badge">Recommended</span>
+            </div>
+            <h2>Lower Pulse</h2>
+            <p>Continuous, even breathing with no deliberate holds.</p>
+            <div class="cycle-preview" aria-label="5 seconds inhale, 5 seconds exhale">
+              <span><strong>5</strong> Inhale</span>
+              <i aria-hidden="true"></i>
+              <span><strong>5</strong> Exhale</span>
+            </div>
+          </button>
+
+          <button class="mode-card" type="button" data-mode="box" role="radio" aria-checked="false">
+            <div class="mode-card-top">
+              <span class="mode-icon box-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M16 9h8M39 17v8M32 39h-8M9 31v-8"/></svg>
+              </span>
+              <span class="mode-badge subtle">Calm + focus</span>
+            </div>
+            <h2>Box Breathing</h2>
+            <p>Equal inhale, hold, exhale, and hold phases.</p>
+            <div class="cycle-preview four" aria-label="4 seconds inhale, hold, exhale, and hold">
+              <span><strong>4</strong> In</span><i></i><span><strong>4</strong> Hold</span><i></i><span><strong>4</strong> Out</span><i></i><span><strong>4</strong> Hold</span>
+            </div>
+          </button>
+        </div>
+
+        <section class="setup-panel" aria-label="Session setup">
+          <div class="setup-row">
+            <div>
+              <label class="field-label" for="sessionLength">Session length</label>
+              <p class="field-help">Start with 3–5 minutes.</p>
+            </div>
+            <select id="sessionLength" class="select-control">
+              <option value="60">1 minute</option>
+              <option value="180" selected>3 minutes</option>
+              <option value="300">5 minutes</option>
+              <option value="600">10 minutes</option>
+            </select>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="setup-row pulse-entry-row">
+            <div>
+              <label class="field-label" for="startPulse">Starting pulse <span>optional</span></label>
+              <p class="field-help">Measure after sitting quietly.</p>
+            </div>
+            <div class="number-wrap">
+              <input id="startPulse" type="number" min="30" max="220" inputmode="numeric" placeholder="—" aria-describedby="bpmStart" />
+              <span id="bpmStart">BPM</span>
+            </div>
+          </div>
+        </section>
+
+        <button id="beginBtn" class="primary-btn" type="button">
+          <span>Begin session</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+
+        <p class="safety-note">Breathe gently—never force a deep breath. Stop if you feel dizzy, faint, or uncomfortable.</p>
+      </section>
+
+      <section id="sessionView" class="view" aria-live="polite">
+        <div class="session-header">
+          <button id="closeSessionBtn" class="icon-btn" type="button" aria-label="End session">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+          <div class="session-mode-title">
+            <span id="sessionModeName">Lower Pulse</span>
+            <small id="sessionPattern">5 in · 5 out</small>
+          </div>
+          <button id="soundBtn" class="icon-btn active-control" type="button" aria-label="Toggle sound" aria-pressed="true">
+            <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5Zm12 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></svg>
+            <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6h4l5 4V5L9 9H5Zm12 1 5 5m0-5-5 5"/></svg>
+          </button>
+        </div>
+
+        <div class="breathing-stage">
+          <div class="ambient ambient-one" aria-hidden="true"></div>
+          <div class="ambient ambient-two" aria-hidden="true"></div>
+
+          <div id="breathOrb" class="breath-orb" aria-hidden="true">
+            <div class="orb-glow"></div>
+            <div class="orb-core"></div>
+            <svg class="orb-progress" viewBox="0 0 240 240">
+              <circle class="orb-track" cx="120" cy="120" r="112"></circle>
+              <circle id="phaseProgress" class="orb-progress-line" cx="120" cy="120" r="112"></circle>
+            </svg>
+          </div>
+
+          <div class="breath-instruction">
+            <p id="phaseLabel">INHALE</p>
+            <div id="phaseCountdown" class="phase-countdown">5</div>
+            <p id="phaseHint">Breathe in gently through your nose</p>
+          </div>
+        </div>
+
+        <div class="session-meta">
+          <div>
+            <span>Remaining</span>
+            <strong id="sessionRemaining">3:00</strong>
+          </div>
+          <div>
+            <span>Breaths</span>
+            <strong id="breathCount">0</strong>
+          </div>
+        </div>
+
+        <div class="session-controls">
+          <button id="pauseBtn" class="secondary-btn" type="button">
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+            <span>Pause</span>
+          </button>
+          <button id="finishBtn" class="text-btn" type="button">Finish early</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="summaryDialog" class="sheet-dialog">
+    <form method="dialog" class="sheet-content" id="summaryForm">
+      <button class="dialog-close" value="cancel" aria-label="Close summary" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="success-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="m14 25 7 7 14-16"/></svg>
+      </div>
+      <p class="eyebrow">Session complete</p>
+      <h2>Nice work.</h2>
+      <p class="dialog-subtitle" id="summarySentence">You completed 3 minutes of guided breathing.</p>
+
+      <div class="summary-stats">
+        <div><span>Time</span><strong id="summaryTime">3:00</strong></div>
+        <div><span>Breaths</span><strong id="summaryBreaths">18</strong></div>
+        <div><span>Mode</span><strong id="summaryMode">5:5</strong></div>
+      </div>
+
+      <div class="end-pulse-card">
+        <label for="endPulse">Ending pulse <span>optional</span></label>
+        <div class="number-wrap large">
+          <input id="endPulse" type="number" min="30" max="220" inputmode="numeric" placeholder="—" />
+          <span>BPM</span>
+        </div>
+        <p id="pulseResult" class="pulse-result hidden"></p>
+      </div>
+
+      <button id="saveSessionBtn" class="primary-btn" value="default" type="submit">Save session</button>
+      <button id="doneWithoutSavingBtn" class="text-btn full" value="cancel" type="submit">Done without saving</button>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="sheet-dialog compact-dialog">
+    <form method="dialog" class="sheet-content">
+      <button class="dialog-close" value="cancel" aria-label="Close settings" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="eyebrow">Preferences</p>
+      <h2>Settings</h2>
+
+      <div class="toggle-list">
+        <label class="toggle-row">
+          <span><strong>Sound cues</strong><small>Soft tone at each phase change</small></span>
+          <input id="soundSetting" type="checkbox" checked />
+          <i aria-hidden="true"></i>
+        </label>
+        <label class="toggle-row">
+          <span><strong>Haptic cues</strong><small>Vibrate on supported devices</small></span>
+          <input id="hapticSetting" type="checkbox" checked />
+          <i aria-hidden="true"></i>
+        </label>
+        <label class="toggle-row">
+          <span><strong>Keep screen awake</strong><small>Prevent sleep during a session</small></span>
+          <input id="wakeSetting" type="checkbox" checked />
+          <i aria-hidden="true"></i>
+        </label>
+      </div>
+
+      <div class="custom-section">
+        <h3>Custom timing</h3>
+        <p>Adjust each mode while keeping the built-in defaults available.</p>
+        <div class="timing-grid">
+          <label>Lower Pulse inhale<input id="pulseInhale" type="number" min="3" max="8" step="0.5" value="5" /><span>sec</span></label>
+          <label>Lower Pulse exhale<input id="pulseExhale" type="number" min="3" max="10" step="0.5" value="5" /><span>sec</span></label>
+          <label>Box phase length<input id="boxPhase" type="number" min="3" max="8" step="0.5" value="4" /><span>sec</span></label>
+        </div>
+      </div>
+
+      <button id="saveSettingsBtn" class="primary-btn" value="default" type="submit">Save settings</button>
+      <button id="resetSettingsBtn" class="text-btn full" type="button">Restore defaults</button>
+    </form>
+  </dialog>
+
+  <dialog id="historyDialog" class="sheet-dialog compact-dialog">
+    <form method="dialog" class="sheet-content history-sheet">
+      <button class="dialog-close" value="cancel" aria-label="Close history" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="eyebrow">Your progress</p>
+      <h2>Session history</h2>
+      <div id="historySummary" class="history-summary"></div>
+      <div id="historyList" class="history-list"></div>
+      <button id="clearHistoryBtn" class="text-btn danger full" type="button">Clear session history</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <form method="dialog">
+      <h2 id="confirmTitle">End session?</h2>
+      <p id="confirmMessage">Your current progress will be summarized.</p>
+      <div class="confirm-actions">
+        <button value="cancel" class="secondary-btn" type="submit">Keep breathing</button>
+        <button id="confirmEndBtn" value="default" class="danger-btn" type="submit">End session</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
